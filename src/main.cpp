@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "keybind.h"
 #include "movement.h"
 #include "window.h"
 
@@ -17,13 +18,30 @@ int WINAPI WinMain(
     if(hwnd == nullptr){
         return 1;
     }
-    ShowWindow(hwnd, nCmdShow);
-    UpdateWindow(hwnd);
-
     if (!StartMovement(hwnd)) {
         DestroyWindow(hwnd);
         return 1;
     }
+    const bool closeKeybindRegistered = RegisterCloseKeybind(hwnd);
+    const bool spawnKeybindRegistered = RegisterSpawnKeybind(hwnd);
+    const bool killAllPopupKeybindRegistered = RegisterKillAllPopupKeybind(hwnd);
+    const bool speedKeybindsRegistered = RegisterSpeedKeybinds(hwnd);
+    const bool sizeKeybindsRegistered = RegisterSizeKeybinds(hwnd);
+    if (!closeKeybindRegistered
+        || !spawnKeybindRegistered
+        || !killAllPopupKeybindRegistered
+        || !speedKeybindsRegistered
+        || !sizeKeybindsRegistered) {
+        MessageBoxW(
+            nullptr,
+            L"Some global hotkeys are unavailable. The related shortcuts will work while this window is focused.",
+            L"Hotkey registration failed",
+            MB_OK | MB_ICONWARNING
+        );
+    }
+
+    ShowWindow(hwnd, nCmdShow);
+    UpdateWindow(hwnd);
     
     MSG msg = {};
     BOOL result;

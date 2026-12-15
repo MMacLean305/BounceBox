@@ -4,6 +4,8 @@
 bool RegisterWindowClass(HINSTANCE hInstance);
 
 HWND CreatePopupWindow(HINSTANCE hInstance);
+bool SpawnAdditionalPopup(HWND hwnd);
+void CloseAllPopupWindows();
 
 LRESULT CALLBACK WindowProc(
     HWND hwnd,
