@@ -9,7 +9,7 @@ bool RegisterWindowClass(HINSTANCE hInstance) {
     wc.cbSize = sizeof(WNDCLASSEXW);
     wc.lpfnWndProc = WindowProc;
     wc.hInstance = hInstance;
-    wc.lpszClassName = L"DVD Window";
+    wc.lpszClassName = L"Bouncing Window";
     wc.hCursor = LoadCursorW(nullptr, MAKEINTRESOURCEW(32512));
     wc.hbrBackground = GetSysColorBrush(COLOR_WINDOW);
     return RegisterClassExW(&wc) != 0;
@@ -65,8 +65,8 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) 
 HWND CreatePopupWindow(HINSTANCE hInstance){
     HWND hwnd = CreateWindowExW(
         WS_EX_TOPMOST,
-        L"DVD Window",
-        L"DVD Window",
+        L"Bouncing Window",
+        L"Bouncing Window",
         WS_CAPTION | WS_SYSMENU,
         100,
         100,
@@ -117,7 +117,7 @@ static BOOL CALLBACK PostCloseToPopup(HWND hwnd, LPARAM) {
         className,
         static_cast<int>(sizeof(className) / sizeof(className[0]))
     );
-    if (classNameLength > 0 && lstrcmpW(className, L"DVD Window") == 0) {
+    if (classNameLength > 0 && lstrcmpW(className, L"Bouncing Window") == 0) {
         PostMessageW(hwnd, WM_CLOSE, 0, 0);
     }
     return TRUE;
