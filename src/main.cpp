@@ -14,12 +14,27 @@ int WINAPI WinMain(
 
         return 1;
     }
+    if (!InitializeImageSupport()) {
+        MessageBoxW(nullptr, L"Embedded image resources could not be loaded.", L"Error", MB_OK | MB_ICONERROR);
+        return 1;
+    }
+    if (!HasLoadedImages()) {
+        MessageBoxW(
+            nullptr,
+            L"No images were embedded. Add supported files to the images folder and rebuild.",
+            L"No images found",
+            MB_OK | MB_ICONWARNING
+        );
+    }
+
     HWND hwnd = CreatePopupWindow(hInstance);
     if(hwnd == nullptr){
+        ShutdownImageSupport();
         return 1;
     }
     if (!StartMovement(hwnd)) {
         DestroyWindow(hwnd);
+        ShutdownImageSupport();
         return 1;
     }
     const bool closeKeybindRegistered = RegisterCloseKeybind(hwnd);
@@ -50,6 +65,8 @@ int WINAPI WinMain(
         TranslateMessage(&msg);
         DispatchMessageW(&msg);
     }
+
+    ShutdownImageSupport();
 
     if (result == -1) {
         return 1;
